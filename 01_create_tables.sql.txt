@@ -1,0 +1,82 @@
+CREATE DATABASE fitlife;
+USE fitlife;
+
+-- TABELA PLANO
+CREATE TABLE PLANO (
+    id_plano INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(60) NOT NULL,
+    valor_mensal DECIMAL(10,2) NOT NULL
+);
+
+-- TABELA ALUNO
+CREATE TABLE ALUNO (
+    id_aluno INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(80) NOT NULL,
+    data_nascimento DATE NOT NULL,
+    sexo CHAR(1),
+    id_plano INT NOT NULL,
+    FOREIGN KEY (id_plano) REFERENCES PLANO(id_plano)
+);
+
+-- TABELA INSTRUTOR
+CREATE TABLE INSTRUTOR (
+    id_instrutor INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(80) NOT NULL
+);
+
+-- TABELA TREINO
+CREATE TABLE TREINO (
+    id_treino INT PRIMARY KEY AUTO_INCREMENT,
+    id_aluno INT NOT NULL,
+    id_instrutor INT NOT NULL,
+    data DATE NOT NULL,
+    FOREIGN KEY (id_aluno) REFERENCES ALUNO(id_aluno),
+    FOREIGN KEY (id_instrutor) REFERENCES INSTRUTOR(id_instrutor)
+);
+
+-- TABELA EXERCICIO
+CREATE TABLE EXERCICIO (
+    id_exercicio INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(80) NOT NULL,
+    descricao TEXT
+);
+
+-- TABELA ASSOCIATIVA TREINO_EXERCICIO
+CREATE TABLE TREINO_EXERCICIO (
+    id_treino INT NOT NULL,
+    id_exercicio INT NOT NULL,
+    PRIMARY KEY (id_treino, id_exercicio),
+    FOREIGN KEY (id_treino) REFERENCES TREINO(id_treino),
+    FOREIGN KEY (id_exercicio) REFERENCES EXERCICIO(id_exercicio)
+);
+
+-- PRESENCA
+CREATE TABLE PRESENCA (
+    id_presenca INT PRIMARY KEY AUTO_INCREMENT,
+    id_aluno INT NOT NULL,
+    id_treino INT NOT NULL,
+    data DATE NOT NULL,
+    FOREIGN KEY (id_aluno) REFERENCES ALUNO(id_aluno),
+    FOREIGN KEY (id_treino) REFERENCES TREINO(id_treino)
+);
+
+-- PAGAMENTO
+CREATE TABLE PAGAMENTO (
+    id_pagamento INT PRIMARY KEY AUTO_INCREMENT,
+    id_aluno INT NOT NULL,
+    valor DECIMAL(10,2) NOT NULL,
+    data DATE NOT NULL,
+    FOREIGN KEY (id_aluno) REFERENCES ALUNO(id_aluno)
+);
+
+-- AVALIACAO FISICA
+CREATE TABLE AVALIACAO_FISICA (
+    id_avaliacao INT PRIMARY KEY AUTO_INCREMENT,
+    id_aluno INT NOT NULL,
+    id_instrutor INT NOT NULL,
+    data DATE NOT NULL,
+    peso DECIMAL(5,2),
+    altura DECIMAL(4,2),
+    FOREIGN KEY (id_aluno) REFERENCES ALUNO(id_aluno),
+    FOREIGN KEY (id_instrutor) REFERENCES INSTRUTOR(id_instrutor)
+);

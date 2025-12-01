@@ -1,0 +1,14 @@
+-- 1) Atualizar plano de um aluno
+UPDATE ALUNO
+SET id_plano = 3
+WHERE id_aluno = 1;
+
+-- 2) Corrigir nome de instrutor
+UPDATE INSTRUTOR
+SET nome = 'Carlos A. Silva'
+WHERE id_instrutor = 1;
+
+-- 3) Alterar valor de um pagamento
+UPDATE PAGAMENTO
+SET valor = 120.00
+WHERE id_pagamento = 1;

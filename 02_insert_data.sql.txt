@@ -1,0 +1,52 @@
+-- PLANOS
+INSERT INTO PLANO (nome, valor_mensal) VALUES
+('Básico', 99.90),
+('Intermediário', 149.90),
+('Premium', 199.90);
+
+-- INSTRUTORES
+INSERT INTO INSTRUTOR (nome) VALUES
+('Carlos Silva'),
+('Fernanda Oliveira'),
+('João Mendes');
+
+-- ALUNOS
+INSERT INTO ALUNO (nome, data_nascimento, sexo, id_plano) VALUES
+('Marcos Andrade', '1995-03-22', 'M', 1),
+('Ana Beatriz', '2001-07-18', 'F', 2),
+('João Pedro', '1988-11-02', 'M', 3);
+
+-- TREINOS
+INSERT INTO TREINO (id_aluno, id_instrutor, data) VALUES
+(1, 1, '2025-02-10'),
+(2, 2, '2025-02-10'),
+(3, 1, '2025-02-11');
+
+-- EXERCICIOS
+INSERT INTO EXERCICIO (nome, descricao) VALUES
+('Supino Reto', 'Exercício para peitoral'),
+('Agachamento', 'Trabalha quadríceps e glúteos'),
+('Rosca Direta', 'Trabalha bíceps');
+
+-- TREINO_EXERCICIO
+INSERT INTO TREINO_EXERCICIO VALUES
+(1, 1),
+(1, 2),
+(2, 3);
+
+-- PRESENÇAS
+INSERT INTO PRESENCA (id_aluno, id_treino, data) VALUES
+(1, 1, '2025-02-10'),
+(2, 2, '2025-02-10'),
+(3, 3, '2025-02-11');
+
+-- PAGAMENTOS
+INSERT INTO PAGAMENTO (id_aluno, valor, data) VALUES
+(1, 99.90, '2025-02-01'),
+(2, 149.90, '2025-02-01'),
+(3, 199.90, '2025-02-01');
+
+-- AVALIAÇÕES FÍSICAS
+INSERT INTO AVALIACAO_FISICA (id_aluno, id_instrutor, data, peso, altura) VALUES
+(1, 1, '2025-02-05', 78.5, 1.80),
+(2, 2, '2025-02-06', 62.0, 1.65);

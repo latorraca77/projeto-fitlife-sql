@@ -1,0 +1,22 @@
+-- 1) Listar todos os alunos
+SELECT * 
+FROM ALUNO;
+
+-- 2) Listar todos os instrutores
+SELECT * 
+FROM INSTRUTOR;
+
+-- 3) Listar alunos ordenados por nome
+SELECT id_aluno, nome
+FROM ALUNO
+ORDER BY nome ASC;
+
+-- 4) Listar todos os treinos com nome do aluno
+SELECT T.id_treino, A.nome AS aluno, T.data
+FROM TREINO T
+JOIN ALUNO A ON T.id_aluno = A.id_aluno;
+
+-- 5) Listar os pagamentos realizados (ordenados do maior para o menor)
+SELECT id_pagamento, id_aluno, valor, data
+FROM PAGAMENTO
+ORDER BY valor DESC;

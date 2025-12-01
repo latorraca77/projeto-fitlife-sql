@@ -1,0 +1,11 @@
+-- 1) Remover uma presença incorreta
+DELETE FROM PRESENCA
+WHERE id_presenca = 1;
+
+-- 2) Remover exercício de um treino
+DELETE FROM TREINO_EXERCICIO
+WHERE id_treino = 1 AND id_exercicio = 2;
+
+-- 3) Excluir uma avaliação física
+DELETE FROM AVALIACAO_FISICA
+WHERE id_avaliacao = 1;
